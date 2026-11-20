@@ -45,4 +45,7 @@ Resolution rules:
 - When Move Analysis is enabled, BetterMint marks played book moves with the Book highlight color `#a88865` and the Book badge on the destination square.
 - When Auto Move is enabled, BetterMint plays the selected book move using your active timing settings.
 
-![Book move classification on Chess.com](images/opening-books-board.png)
+<p align="center">
+  <img src="images/opening-books-board.png" alt="Book move classification on Chess.com" width="540"><br>
+  <em>Book move classification badge and hint arrow on Chess.com</em>
+</p>

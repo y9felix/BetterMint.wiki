@@ -44,7 +44,10 @@ pip install -r requirements.txt
 
 The terminal prints `[ENGINEWS] Listening on ws://127.0.0.1:8000/ws` when the server is ready.
 
-![EngineWS server startup output](images/install-enginews-terminal.png)
+<p align="center">
+  <img src="images/install-enginews-terminal.png" alt="EngineWS server startup output" width="640"><br>
+  <em>EngineWS WebSocket server startup output in terminal</em>
+</p>
 
 ## Load the Chrome extension
 
@@ -52,13 +55,19 @@ The terminal prints `[ENGINEWS] Listening on ws://127.0.0.1:8000/ws` when the se
 2. Turn on Developer mode in the top right corner.
 3. Click Load unpacked and select the `BetterMint` directory inside this repository.
 
-![BetterMint loaded as an unpacked extension in Chrome](images/install-chrome-extensions.png)
+<p align="center">
+  <img src="images/install-chrome-extensions.png" alt="BetterMint loaded as an unpacked extension in Chrome" width="720"><br>
+  <em>BetterMint loaded as an unpacked extension in Developer mode</em>
+</p>
 
 4. Pin BetterMint to the browser toolbar and open the options popup.
 5. Enter `ws://localhost:8000/ws` in WebSocket API URL if you run EngineWS locally, or paste your remote socket URL.
 6. Open [Chess.com](https://www.chess.com) and start a game or bot match.
 
-![WebSocket API URL field in the BetterMint popup](images/install-popup-url.png)
+<p align="center">
+  <img src="images/install-popup-url.png" alt="WebSocket API URL field in the BetterMint popup" width="380"><br>
+  <em>WebSocket API URL configuration in the BetterMint popup</em>
+</p>
 
 ## Update BetterMint
 

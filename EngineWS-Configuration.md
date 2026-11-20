@@ -41,7 +41,10 @@ BetterMint selects an engine through the WebSocket path:
 You can switch WebSocket API URL in the BetterMint popup during an active game.
 BetterMint stops the current search, closes the old socket, opens the new socket, and evaluates the current board position without reloading Chess.com.
 
-![EngineWS terminal logs during engine switching](images/enginews-logs.png)
+<p align="center">
+  <img src="images/enginews-logs.png" alt="EngineWS terminal logs during engine switching" width="640"><br>
+  <em>EngineWS terminal output during runtime engine switching</em>
+</p>
 
 ## Environment variables
 

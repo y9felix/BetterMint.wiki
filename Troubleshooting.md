@@ -3,7 +3,10 @@
 Use this page to diagnose common BetterMint and EngineWS issues.
 When checking errors, open both the EngineWS terminal window and the Chess.com browser DevTools Console.
 
-![Browser DevTools and EngineWS terminal](images/troubleshooting-console-and-terminal.png)
+<p align="center">
+  <img src="images/troubleshooting-console-and-terminal.png" alt="Browser DevTools and EngineWS terminal" width="720"><br>
+  <em>Browser DevTools console alongside EngineWS terminal logs</em>
+</p>
 
 ## Unable to connect to engine
 

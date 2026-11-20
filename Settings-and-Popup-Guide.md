@@ -3,7 +3,10 @@
 The BetterMint options popup groups controls into three sections: Engine, Display, and Automation.
 A fixed footer at the bottom holds the extension version, status messages, the Configs menu, the theme toggle, and a link to the GitHub repository.
 
-![BetterMint options popup overview](images/popup-collapsed.png)
+<p align="center">
+  <img src="images/popup-collapsed.png" alt="BetterMint options popup overview" width="380"><br>
+  <em>BetterMint options popup overview</em>
+</p>
 
 ## Direct value editing on sliders
 
@@ -13,7 +16,10 @@ Press Enter to save or Escape to cancel.
 Values outside the slider bounds clamp to the slider minimum or maximum.
 For sliders that support an off state, you can type `Off` directly into the badge.
 
-![Inline numeric badge editor on a range slider](images/popup-slider-badge-edit.gif)
+<p align="center">
+  <img src="images/popup-slider-badge-edit.gif" alt="Inline numeric badge editor on a range slider" width="380"><br>
+  <em>Inline numeric badge editing on range sliders</em>
+</p>
 
 ## Engine section
 
@@ -35,7 +41,10 @@ When all three limits are set to `Off`, BetterMint falls back to `go depth 1`.
 | Move Time (ms) | 0 to 5000 | 50 | Off | 0 |
 | Node Limit | 0 to 5,000,000 | 10,000 | Off | 0 |
 
-![Engine section with Search Options expanded](images/popup-search-options.png)
+<p align="center">
+  <img src="images/popup-search-options.png" alt="Engine section with Search Options expanded" width="380"><br>
+  <em>Engine section with Search Options expanded</em>
+</p>
 
 ### UCI Options
 
@@ -52,7 +61,10 @@ Once the engine responds, BetterMint renders controls for every option the engin
 BetterMint stores custom UCI option values separately for each WebSocket API URL.
 Switching to another engine URL loads that engine's saved options.
 
-![Dynamic UCI Options controls](images/popup-uci-options.png)
+<p align="center">
+  <img src="images/popup-uci-options.png" alt="Dynamic UCI Options controls" width="380"><br>
+  <em>Dynamic UCI Options loaded from the connected engine</em>
+</p>
 
 ## Display section
 
@@ -90,7 +102,10 @@ Highlights the destination square of each played move and attaches a move qualit
 - Blunder `#b33430`
 - MissedWin `#dbac16`
 
-![Evaluation Bar, hint arrows, and Move Analysis on Chess.com](images/display-board-hud.gif)
+<p align="center">
+  <img src="images/display-board-hud.gif" alt="Evaluation Bar, hint arrows, and Move Analysis on Chess.com" width="540"><br>
+  <em>Evaluation bar, hint arrows, and move analysis in active play</em>
+</p>
 
 ## Automation section
 
@@ -102,7 +117,10 @@ When you expand Auto Queue, Auto Move, Human-like Moves, or Advanced Timing Sett
 - Auto Move plays the engine's chosen move on your turn after confirming the board is in playing mode and the position matches the evaluated FEN.
 - Human-like Moves appears when Auto Move is on. Leave it on for varied deliberation delays, or turn it off to execute moves with a 0-millisecond delay. See [Human-like timing guide](Human-like-Timing-Guide) for every timing slider.
 
-![Automation section expanded in the popup](images/popup-automation.gif)
+<p align="center">
+  <img src="images/popup-automation.gif" alt="Automation section expanded in the popup" width="380"><br>
+  <em>Auto Queue and Auto Move controls in the Automation section</em>
+</p>
 
 ## Saved configs
 
@@ -114,7 +132,10 @@ Each saved entry shows its name and a short summary of Search Depth, Auto or Man
 Click a saved config to apply its settings immediately to all open Chess.com tabs.
 Click the `×` button next to an entry to delete it.
 
-![Configs popover with saved profiles](images/popup-configs-popover.png)
+<p align="center">
+  <img src="images/popup-configs-popover.png" alt="Configs popover with saved profiles" width="380"><br>
+  <em>Configs popover showing saved presets</em>
+</p>
 
 ## Popup themes
 
@@ -127,4 +148,7 @@ Your chosen theme persists across browser sessions.
 3. Black uses a borderless pure-black background with elevated dark controls.
 4. Chess.com uses dark charcoal panels, warm move-chip badges, and green primary buttons matched to Chess.com.
 
-![BetterMint popup in Dark, Light, Black, and Chess.com themes](images/popup-themes.gif)
+<p align="center">
+  <img src="images/popup-themes.gif" alt="BetterMint popup in Dark, Light, Black, and Chess.com themes" width="380"><br>
+  <em>Cycling between Dark, Light, Black, and Chess.com themes</em>
+</p>

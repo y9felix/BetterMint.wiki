@@ -3,7 +3,10 @@
 When Auto Move and Human-like Moves are both enabled, BetterMint calculates a different deliberation delay for every turn instead of waiting a fixed number of seconds.
 When Human-like Moves is off, BetterMint executes moves with a 0-millisecond delay.
 
-![Advanced Timing Settings expanded in the BetterMint popup](images/timing-advanced-settings.png)
+<p align="center">
+  <img src="images/timing-advanced-settings.png" alt="Advanced Timing Settings expanded in the BetterMint popup" width="380"><br>
+  <em>Advanced Timing Settings expanded in the Automation section</em>
+</p>
 
 ## How the delay calculation works
 

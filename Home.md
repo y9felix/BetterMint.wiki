@@ -4,7 +4,10 @@ BetterMint is a Manifest V3 Chrome extension that connects Chess.com to Universa
 The extension draws an evaluation bar, move hint arrows, and move quality highlights directly on the Chess.com board.
 It also automates move execution with configurable deliberation delays and queues new matches after a game ends.
 
-![BetterMint board overlays and options popup](images/home-overview.png)
+<p align="center">
+  <img src="images/home-overview.png" alt="BetterMint board overlays and options popup" width="720"><br>
+  <em>BetterMint board overlays (evaluation bar, move arrows) and options popup on Chess.com</em>
+</p>
 
 ## Requirements
 
