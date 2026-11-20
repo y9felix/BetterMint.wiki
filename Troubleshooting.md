@@ -10,7 +10,7 @@ When checking errors, open both the EngineWS terminal window and the Chess.com b
 
 ## Unable to connect to engine
 
-UCI Options displays `Unable to connect to engine.` and no arrows appear on Chess.com.
+UCI Options displays `Unable to connect to engine.`, `Connection timed out.`, or `Invalid WebSocket URL (use ws:// or wss://).`, and no arrows appear on Chess.com.
 
 1. Confirm EngineWS is running and prints `[ENGINEWS] Listening on ws://127.0.0.1:8000/ws`.
 2. Verify the WebSocket API URL in the BetterMint popup matches the host, port, and path of your server, such as `ws://localhost:8000/ws`.
@@ -19,7 +19,7 @@ UCI Options displays `Unable to connect to engine.` and no arrows appear on Ches
 
 ## Engine handshake timed out
 
-UCI Options displays `Engine handshake timed out.` after 4 seconds.
+UCI Options displays `Engine handshake timed out.` after 4 seconds (or `Engine connection closed before handshake.` if the socket drops before `uciok`).
 
 1. Confirm the configured binary is a Universal Chess Interface engine that responds to `uci` with `uciok`.
 2. If you run `lc0` or another neural-network engine, verify the weights file path is valid and finishes loading quickly.

@@ -49,7 +49,7 @@ When all three limits are set to `Off`, BetterMint falls back to `go depth 1`.
 ### UCI Options
 
 Expand UCI Options to query the connected engine over WebSocket with the `uci` command.
-BetterMint displays a loading placeholder while waiting up to 4 seconds for `uciok`.
+BetterMint displays a `Connecting to engine...` status message while waiting up to 4 seconds for the WebSocket connection and up to 4 seconds for `uciok`.
 Once the engine responds, BetterMint renders controls for every option the engine advertises:
 
 - Check options render as toggle switches.
@@ -133,8 +133,8 @@ Click a saved config to apply its settings immediately to all open Chess.com tab
 Click the `×` button next to an entry to delete it.
 
 <p align="center">
-  <img src="images/popup-configs-popover.png" alt="Configs popover with saved profiles" width="380"><br>
-  <em>Configs popover showing saved presets</em>
+  <img src="images/popup-configs-popover.png" alt="Configs popover with saved configs" width="380"><br>
+  <em>Configs popover showing saved configs</em>
 </p>
 
 ## Popup themes

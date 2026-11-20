@@ -37,7 +37,7 @@ Resolution rules:
 2. When BetterMint sends a `go` command, EngineWS computes the Polyglot Zobrist hash of the position and binary-searches the `.bin` file.
 3. If one or more entries match, EngineWS picks one move using weighted random sampling from the book weights.
 4. EngineWS sends `info string book <ordered_moves>` followed by `bestmove <selected_move>` directly to BetterMint.
-5. If no entry matches, EngineWS forwards the `go` command to the chess engine as normal.
+5. If no entry matches—or if the `position` command cannot be tracked by `PolyglotBoard`—EngineWS forwards the `go` command to the chess engine as normal.
 
 ## How book moves appear on Chess.com
 

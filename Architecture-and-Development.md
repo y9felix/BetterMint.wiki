@@ -44,10 +44,10 @@ flowchart LR
 
 ## Engine synchronization and reconnection
 
-- `UciEngineClient` in `Mint.js` reconnects with exponential backoff from 500 milliseconds to 30 seconds, pauses while the tab is hidden, and reconnects immediately on focus, visibility change, or position updates.
+- `UciEngineClient` in `Mint.js` validates `ws://` and `wss://` URLs before connecting, clears advertised `supportedUciOptions` on reconnect, reconnects with exponential backoff from 500 milliseconds to 30 seconds, pauses while the tab is hidden, and reconnects immediately on focus, visibility change, or position updates.
 - Fatal `info string Error:` lines from EngineWS stop automatic reconnect loops until the user reconnects or switches engines.
-- `GameController.syncPositionHistory` builds `position startpos moves ...` or `position fen <anchor> moves ...` commands from Chess.com move history or incremental ply tracking so engines and Polyglot opening books receive complete game history.
-- Before starting a new search, switching engines, or applying Universal Chess Interface options, `UciEngineClient` sends `stop` and waits up to 1000 milliseconds for `bestmove`. If the timeout expires, it resumes queued callbacks and increments a stale-move counter to discard late `bestmove` lines.
+- `GameController.syncPositionHistory` builds `position startpos moves ...` or `position fen <anchor> moves ...` commands from Chess.com move history or incremental ply tracking so engines and `PolyglotBoard` receive complete game history. If a position command cannot be tracked by `PolyglotBoard`, EngineWS clears the tracked board state so book lookups fall back to the engine.
+- Before starting a new search, switching engines, or applying Universal Chess Interface options, `UciEngineClient` sends `stop` and waits up to 1000 milliseconds for `bestmove`. If the timeout expires, it resumes queued callbacks and increments a stale-move counter to discard late `bestmove` lines. Active searches are also stopped on `gameOver` and single-page app board detachment, and null bestmoves (`(none)`, `0000`, or same-square moves) are ignored cleanly.
 
 ## Running tests
 
@@ -55,7 +55,7 @@ Both the extension and EngineWS include headless unit test suites.
 
 ### Extension syntax and Node.js tests
 
-Run syntax validation and all 11 Node.js test suites from the repository root:
+Run syntax validation and all 11 Node.js test suites from the repository root with `npm test`, or directly:
 
 ```bash
 node --check BetterMint/js/*.js
@@ -91,7 +91,7 @@ Test coverage in `EngineWS/tests/`:
 - `test_polyglot.py` tests Polyglot board moves, Zobrist hashing, binary lookup, and weighted selection.
 - `test_server_logging.py` tests Universal Chess Interface command logging, blocked debug log options, and crash handling.
 
-## Publishing docs/wiki to GitHub Wiki
+## Publishing docs/BetterMint.wiki to GitHub Wiki
 
 1. Enable Wikis in your GitHub repository settings and create an initial `Home` page in the GitHub web interface once to initialize the wiki repository.
 2. Clone the wiki repository locally:
@@ -100,4 +100,4 @@ Test coverage in `EngineWS/tests/`:
 git clone https://github.com/y9felix/BetterMint.wiki.git
 ```
 
-3. Copy the files from `docs/wiki/` and your screenshots in `images/` into the cloned wiki directory, commit, and push to `master`.
+3. Copy the Markdown pages and `images/` directory from `docs/BetterMint.wiki/` into the cloned wiki directory, commit, and push to `master`.
