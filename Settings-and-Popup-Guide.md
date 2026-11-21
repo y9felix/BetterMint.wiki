@@ -13,7 +13,7 @@ A fixed footer at the bottom holds the extension version, status messages, the C
 Every range slider displays a clickable numeric badge on the right side of its header.
 Click the badge to type an exact number with the keyboard.
 Press Enter to save or Escape to cancel.
-Values clamp to the slider minimum and maximum and snap to the slider step.
+Values outside the slider bounds clamp to the slider minimum or maximum.
 For sliders that support an off state, you can type `Off` directly into the badge.
 
 <p align="center">
