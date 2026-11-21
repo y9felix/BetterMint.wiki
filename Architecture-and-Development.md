@@ -58,10 +58,13 @@ BetterMint uses zero-dependency standalone Node.js tests for extension logic and
 ```bash
 for f in BetterMint/tests/test_*.js; do node "$f"; done
 python3 -m unittest discover -s EngineWS/tests -v
+python3 BetterMint/tests/smoke_browser.py            # offline popup + real EngineWS in Chromium
+python3 BetterMint/tests/smoke_browser.py --live     # also verify live Chess.com DNR + eval bar
 ```
 
 - **Node.js suites (`BetterMint/tests/test_*.js` + `helpers.js`)**: Verify cross-boundary option/manifest/CSP/DNR contracts, UCI handshake and `stop` serialization, live engine switching and reconnection, move quality scoring, legal move resolution, position history, book tracking, human-like timing, eval bar formatting and `requestAnimationFrame` coalescing, and popup state/UCI probing.
 - **Python suites (`EngineWS/tests/test_*.py` + `helpers.py`)**: Verify Polyglot Zobrist hashing, binary book search, config fallback, origin/path/option security guards, crash forwarding, and real `127.0.0.1` WebSocket + subprocess round-trips.
+- **CDP browser smoke test (`BetterMint/tests/smoke_browser.py`)**: Uses your installed Chrome/Chromium and `EngineWS`'s `websockets` package (zero extra dependencies) to load the unpacked extension, click through real popup controls (themes, `<input type="range">` inline badges, auto-scroll, Configs popover, live EngineWS UCI probing), verify subprocess cleanup, and optionally (`--live`) verify Chess.com DNR report-only CSP stripping and responsive eval bar alignment. Pass `--headed` to watch it run visibly or `--chrome /path/to/chrome` to pick a specific browser binary.
 
 ### Manual browser verification checklist
 
