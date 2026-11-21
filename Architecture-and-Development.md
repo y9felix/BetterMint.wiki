@@ -49,6 +49,36 @@ flowchart LR
 - `GameController.syncPositionHistory` builds `position startpos moves ...` or `position fen <anchor> moves ...` commands from Chess.com move history or incremental ply tracking so engines and `PolyglotBoard` receive complete game history. If a position command cannot be tracked by `PolyglotBoard`, EngineWS clears the tracked board state so book lookups fall back to the engine.
 - Before starting a new search, switching engines, or applying Universal Chess Interface options, `UciEngineClient` sends `stop` and waits up to 1000 milliseconds for `bestmove`. If the timeout expires, it resumes queued callbacks and increments a stale-move counter to discard late `bestmove` lines. Active searches are also stopped on `gameOver` and single-page app board detachment, and null bestmoves (`(none)`, `0000`, or same-square moves) are ignored cleanly.
 
+## Testing and verification
+
+BetterMint uses zero-dependency standalone Node.js tests for extension logic and contracts, Python `unittest` suites (including real loopback WebSocket + subprocess tests) for EngineWS, and a manual Chromium checklist for real browser layout and live Chess.com integration.
+
+### Automated checks
+
+```bash
+for f in BetterMint/tests/test_*.js; do node "$f"; done
+python3 -m unittest discover -s EngineWS/tests -v
+```
+
+- **Node.js suites (`BetterMint/tests/test_*.js` + `helpers.js`)**: Verify cross-boundary option/manifest/CSP/DNR contracts, UCI handshake and `stop` serialization, live engine switching and reconnection, move quality scoring, legal move resolution, position history, book tracking, human-like timing, eval bar formatting and `requestAnimationFrame` coalescing, and popup state/UCI probing.
+- **Python suites (`EngineWS/tests/test_*.py` + `helpers.py`)**: Verify Polyglot Zobrist hashing, binary book search, config fallback, origin/path/option security guards, crash forwarding, and real `127.0.0.1` WebSocket + subprocess round-trips.
+
+### Manual browser verification checklist
+
+Run this checklist in Chromium after changing popup CSS/HTML, `rules.json`, `manifest.json`, or Chess.com DOM selectors—things Node mocks cannot prove:
+
+- **Extension load & MV3 CSP**: Reload unpacked `BetterMint/` in `chrome://extensions` with zero errors or warnings.
+- **Popup visual & keyboard UX**:
+  - Cycle all four themes (`Dark`, `Light`, `Black`, `Chess.com`) and confirm contrast and icons.
+  - Expand/collapse `Search Options`, `UCI Options`, and `Advanced Timing`; verify smooth disclosure transitions and unclipped focus outlines on Tab navigation.
+  - Drag sliders and click slider value badges to inline-edit exact unaligned numbers (e.g., `320` ms movetime, `12345` nodes); confirm `Enter`, `Escape`, `blur`, and subsequent slider drag step snapping behave cleanly.
+  - Toggle `Auto Queue` and `Auto Move` near the bottom of the popup and confirm auto-scroll reveals expanded sub-panels above the sticky footer.
+  - Save, reload, and delete a custom config profile in the Configs popover.
+- **Live Chess.com & EngineWS integration**:
+  - Open a Chess.com board and confirm hints, move analysis markings, and floating evaluation bar attach cleanly at both desktop (`>=960px`) and compact (`<960px`) widths, and re-attach across SPA game transitions.
+  - Confirm DevTools Network (Doc response) has no `Content-Security-Policy-Report-Only`, `Report-To`, or `Reporting-Endpoints` headers and Console shows zero report-only CSP spam.
+  - Switch engine URLs mid-game, confirm EngineWS logs clean `[ENGINE STOP]` / `[ENGINE SPAWN]` transitions with no orphan engine processes after closing the tab, and verify Polyglot book hits/exits and optional Auto Move / Auto Queue on a test game.
+
 ## Publishing docs/BetterMint.wiki to GitHub Wiki
 
 1. Enable Wikis in your GitHub repository settings and create an initial `Home` page in the GitHub web interface once to initialize the wiki repository.
