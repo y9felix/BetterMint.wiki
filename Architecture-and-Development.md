@@ -26,7 +26,7 @@ flowchart LR
 ## Repository layout
 
 - `BetterMint/manifest.json` defines the Manifest V3 extension with `storage`, `declarativeNetRequest`, and `https://*.chess.com/*` host permissions.
-- `BetterMint/rules.json` defines declarative network request rules that block `/service/fair-play/*` XHR requests and `*play-monitor*` scripts and XHR requests.
+- `BetterMint/rules.json` defines declarative network request rules that block `/service/fair-play/*` XHR requests, `*play-monitor*` scripts and XHR requests, and `chess.com` `csp_report` requests, and remove `Content-Security-Policy-Report-Only`, `Report-To`, and `Reporting-Endpoints` headers on `chess.com` document and script responses.
 - `BetterMint/js/loader.js` runs as a content script at `document_start` on `https://*.chess.com/*`. It bridges `chrome.storage` and `chrome.runtime.onMessage` to the page context through DOM `CustomEvent` messages and injects `js/Mint.js`.
 - `BetterMint/js/Mint.js` runs in the page inside an immediately invoked function expression. It attaches to Chess.com `wc-chess-board` and `chess-board` elements, manages the WebSocket Universal Chess Interface client, tracks full move history, draws hints and move analysis, maintains the evaluation bar, runs human-like Auto Move timing, and runs Auto Queue.
 - `BetterMint/html/options.html`, `BetterMint/css/options.css`, and `BetterMint/js/options.js` implement the options popup UI, live Universal Chess Interface option probing, saved configs, theme switching, and storage persistence.
