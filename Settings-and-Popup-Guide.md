@@ -128,7 +128,6 @@ Click the gear icon in the footer to open the Configs menu.
 Type a name into Config name and click Save, or press Enter, to save your current extension settings together with the active engine's custom UCI options.
 Saving with an existing name updates that entry case-insensitively.
 
-Each saved entry shows its name and a short summary of Search Depth, Auto or Manual mode, and Move Pace in seconds.
 Click a saved config to apply its settings immediately to all open Chess.com tabs.
 Click the `×` button next to an entry to delete it.
 
